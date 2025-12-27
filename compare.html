@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoWorld — Compare Cars</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+:root { --gold:#c9a34b; }
+
+body {
+    background: linear-gradient(180deg,#070708,#0f0f10);
+    color:#eee;
+    font-family:Segoe UI;
+}
+
+.navbar { background:#000; }
+.navbar-brand img { height:65px; }
+
+.nav-link { color:#ccc !important; }
+.nav-link:hover,.nav-link.active { color:var(--gold)!important; }
+
+.page-header {
+    background:#000;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.compare-box {
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:30px;
+}
+
+.form-select {
+    background:#111;
+    color:#fff;
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.btn-gold {
+    background:var(--gold);
+    color:#000;
+    font-weight:600;
+}
+.btn-gold:hover { background:#ddb962; }
+
+.car-img {
+    width: 100%;
+    height: 220px;               
+    object-fit: contain;        
+    background: #0a0a0a;          
+    padding: 15px;
+    border-radius: 15px;
+    display: block;
+    margin: auto;
+}
+
+
+.table {
+    color: #f1f1f1;
+    border-color: rgba(255,255,255,0.15);
+}
+
+.table th {
+    background: #111;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.table td {
+    background: #1a1a1a;
+    color: #f1f1f1;
+}
+
+/* Better row contrast */
+.table tr:nth-child(even) td {
+    background: #141414;
+}
+#result h5 {
+    color: #fff;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+
+footer {
+    background:#000;
+    border-top:1px solid rgba(255,255,255,.1);
+    
+}
+@media (max-width: 768px) {
+    .car-img {
+        height: 180px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow">
+<div class="container">
+<a class="navbar-brand d-flex align-items-center gap-2" href="#">
+<img src="logo autoworld.png"><strong>AutoWorld</strong>
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="catalog.html">Catalogue</a></li>
+<li class="nav-item"><a class="nav-link active" href="compare.html">Compare</a></li>
+<li class="nav-item"><a class="nav-link" href="dealers.html">Dealers</a></li>
+<li class="nav-item"><a class="nav-link" href="finance.html">Finance</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<header class="page-header py-5 text-center">
+<div class="container">
+<h1 data-aos="fade-down">Compare Cars</h1>
+<p data-aos="fade-up">Compare all available cars</p>
+</div>
+</header>
+
+<section class="py-5">
+<div class="container">
+<div class="compare-box" data-aos="zoom-in">
+
+<div class="row g-3">
+<div class="col-md-6">
+<label>Select Car 1</label>
+<select id="car1" class="form-select"></select>
+</div>
+
+<div class="col-md-6">
+<label>Select Car 2</label>
+<select id="car2" class="form-select"></select>
+</div>
+
+<div class="col-12">
+<button class="btn btn-gold w-100 mt-3" id="compareBtn">Compare</button>
+</div>
+</div>
+
+<hr class="border-secondary my-4">
+
+<div id="result" class="d-none">
+<div class="row text-center mb-4">
+<div class="col-md-6">
+<img id="img1" class="car-img">
+<h5 id="name1"></h5>
+</div>
+<div class="col-md-6">
+<img id="img2" class="car-img">
+<h5 id="name2"></h5>
+</div>
+</div>
+
+<table class="table table-bordered text-center">
+<tr>
+<th>Specification</th>
+<th>Car 1</th>
+<th>Car 2</th>
+</tr>
+<tr>
+<td>Price</td>
+<td id="p1"></td>
+<td id="p2"></td>
+</tr>
+<tr>
+<td>Transmission</td>
+<td>Automatic</td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td>Fuel</td>
+<td>Petrol</td>
+<td>Petrol</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>2024</td>
+<td>2024</td>
+</tr>
+</table>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer class="py-4 text-center ">
+© <span id="year"></span> AutoWorld
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({ duration: 900, once: true });
+document.getElementById("year").innerText = new Date().getFullYear();
+
+const cars = {
+ "Toyota Corolla": { price:"PKR 4,899,000", img:"https://cdn.pixabay.com/photo/2022/04/24/12/26/car-7153508_1280.jpg" },
+ "Honda City": { price:"PKR 4,700,000", img:"https://play-lh.googleusercontent.com/7aWuowX4KbErLRjsAKAzl0l0suv1lXclvXJPM03AtasANmcBsMzOlxe5tF4Etcxr-hA=w526-h296-rw" },
+ "Honda Civic": { price:"PKR 8,329,000", img:"https://i.ytimg.com/vi/XMfga2V6ZqI/maxresdefault.jpg" },
+ "Hyundai Elantra": { price:"PKR 6,999,000", img:"https://i.pinimg.com/736x/9a/5b/79/9a5b792d14b8a48a21b0402700f0254e.jpg" },
+ "Toyota Yaris": { price:"PKR 4,000,000", img:"https://i.pinimg.com/736x/9f/09/1a/9f091a6db4256c58c6ad5e2f52bedcc2.jpg" },
+ "Changan Alsvin": { price:"PKR 4,999,000", img:"https://images.carmag.co.za/wp-content/uploads/2025/10/Changan-Alsvin-front.jpg" },
+ "Hyundai Sonata": { price:"PKR 16,521,000", img:"https://hyundai-nishat.com/wp-content/uploads/2025/01/Highlights-029-1120x600-min.jpg" },
+ "Proton Saga": { price:"PKR 4,099,000", img:"https://w0.peakpx.com/wallpaper/788/407/HD-wallpaper-2020-proton-saga-anniversary-edition-front-view-exterior-black-sedan-new-black-saga-electric-cars-proton.jpg" },
+ "Toyota Fortuner": { price:"PKR 19,000,000", img:"https://i.pinimg.com/736x/16/9f/97/169f975f74c1c95aea62e97505f174f0.jpg" },
+ "Toyota Prado": { price:"PKR 26,000,000", img:"https://i.ytimg.com/vi/3DITQYm7IA4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCXC4XjcDhbRaVAZ9naysDltCje0g" },
+ "Kia Sportage": { price:"PKR 8,500,000", img:"https://images6.alphacoders.com/118/1185806.jpg" },
+ "Hyundai Tucson": { price:"PKR 9,299,000", img:"https://w0.peakpx.com/wallpaper/459/666/HD-wallpaper-2022-hyundai-tucson-n-line.jpg" },
+ "MG HS": { price:"PKR 8,099,000", img:"https://www.mg-center.com/assets/i/model-builder-cars/HSBlack.jpg" },
+ "Haval H6": { price:"PKR 12,895,000", img:"https://i0.wp.com/havalislamabad.com/wp-content/uploads/2025/08/Haval-H6-PHEV-1.png" },
+ "Lexus LX570": { price:"PKR 62,000,000", img:"https://media.drive.com.au/obj/tx_q:50,rs:auto:1920:1080:1/driveau/upload/cms/uploads/MH48W8TXScCNvGEbXrX8" },
+ "Land Cruiser V8": { price:"PKR 80,000,000", img:"https://i.pinimg.com/736x/54/bd/68/54bd68be408529c3dc1c8c8bdcc6e3b2.jpg" },
+ "Suzuki Alto": { price:"PKR 2,400,000", img:"https://suzukifortmotors.com/wp-content/uploads/2020/12/Alto-Solid-White-720x466.jpg" },
+ "Toyota Aqua": { price:"PKR 3,300,000", img:"https://global.toyota/pages/news/images/2021/07/19/1330/20210719_04_t_w610.jpg" },
+ "Daihatsu Mira": { price:"PKR 2,800,000", img:"https://360view.3dmodels.org/zoom/Daihatsu/Daihatsu_Mira_e-S_2017_1000_0001.jpg" },
+ "Suzuki Swift": { price:"PKR 4,200,000", img:"https://cache1.pakwheels.com/system/car_generation_pictures/5339/original/swift_cover.jpg" },
+ "MG 3": { price:"PKR 8,399,000", img:"https://i.brecorder.com/primary/2021/05/60a4eeec61305.jpg" },
+ "KIA Picanto": { price:"PKR 4,000,000", img:"https://s.yimg.com/ny/api/res/1.2/iZs5s1fKySzH20Ih92Kkng--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyNDI7aD04Mjc-/https://media.zenfs.com/en/autocar_articles_778/7aa5903d3cfedb171676e1c5f8b42598" },
+ "FAW V2": { price:"PKR 2,000,000", img:"https://sehgalmotors.pk/cdn/shop/collections/604373_1_46417.jpg" },
+ "Toyota Vitz": { price:"PKR 3,000,000", img:"https://global.toyota/pages/models/images/vitz/vitz_003_s.jpg" },
+ "Honda BR-V": { price:"PKR 6,429,000", img:"https://i.pinimg.com/736x/55/5f/0a/555f0ac3b64250108d1b311d10c4194a.jpg" },
+ "Toyota Rush": { price:"PKR 5,800,000", img:"https://images.pexels.com/photos/2036544/pexels-photo-2036544.jpeg" },
+ "DFSK Glory 580": { price:"PKR 6,300,000", img:"https://cache4.pakwheels.com/system/car_generation_pictures/7022/original/Front-Sside.jpg" },
+ "Kia Stonic": { price:"PKR 7,100,000", img:"https://www.topgear.com/sites/default/files/2023/01/Large-17983-Stonic1.0T-GDi2.jpg" },
+ "Proton X70": { price:"PKR 9,500,000", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjmu1nsYnK6zuV4SjXMVmgpD3yYZA-O0F23Q&s" },
+ "Honda Vezel": { price:"PKR 9,700,000", img:"https://www.hdcarwallpapers.com/walls/2022_honda_hr_v_4k-HD.jpg" },
+ "Toyota Raize": { price:"PKR 5,000,000", img:"https://w0.peakpx.com/wallpaper/701/560/HD-wallpaper-toyota-raize-z-offroad-2019-cars-crossovers-2019-toyota-raize-z-japanese-cars-toyota.jpg" },
+ "KIA Carnival": { price:"PKR 18,200,000", img:"https://propakistani.pk/wp-content/uploads/2022/08/2022_Kia_Carnival_RF3-4_hero_BH_1200-1-e1660568107620.jpg" },
+ "Mercedes S-Class": { price:"PKR 70,000,000", img:"https://w0.peakpx.com/wallpaper/41/446/HD-wallpaper-2021-mercedes-benz-s-class-color-diamond-white-front-three-quarter-car.jpg" },
+ "BMW i7 Series": { price:"PKR 88,000,000", img:"https://i.redd.it/8gs10u3yyd881.jpg" },
+ "Audi A8": { price:"PKR 55,000,000", img:"https://wallpapercat.com/w/full/2/1/c/5814844.jpg" },
+ "Rolls Royce Phantom": { price:"PKR 198,500,000", img:"https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iy72YjpdGHfc/v1/800x-1.jpg" },
+ "Range Rover": { price:"PKR 104,000,000", img:"https://images.unsplash.com/photo-1725815761064-b84c3f4f9b94" },
+ "Porsche E-Hybrid": { price:"PKR 35,500,000", img:"https://w0.peakpx.com/wallpaper/956/457/HD-wallpaper-porsche-porsche-panamera-s-e-hybrid-car-grand-tourer-luxury-car-white-car.jpg" },
+ "Bentley Flying Spur": { price:"PKR 140,000,000", img:"https://4kwallpapers.com/images/wallpapers/bentley-flying-spur-3840x2160-20010.jpg" },
+ "Kia EV9": { price:"PKR 43,200,000", img:"https://blog-cdn.el.olx.com.pk/wp-content/uploads/2025/02/12170302/KIA-EV9-Price-in-Pakistan-1-1024x576.webp" }
+};
+
+for (let car in cars) {
+    car1.innerHTML += `<option>${car}</option>`;
+    car2.innerHTML += `<option>${car}</option>`;
+}
+
+compareBtn.onclick = () => {
+    if (car1.value === car2.value) {
+        alert("Select different cars");
+        return;
+    }
+
+    img1.src = cars[car1.value].img;
+    img2.src = cars[car2.value].img;
+    name1.innerText = car1.value;
+    name2.innerText = car2.value;
+    p1.innerText = cars[car1.value].price;
+    p2.innerText = cars[car2.value].price;
+
+    result.classList.remove("d-none");
+};
+</script>
+
+</body>
+</html>
